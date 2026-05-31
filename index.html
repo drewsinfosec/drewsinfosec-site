@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Drew | Cybersecurity Portfolio</title>
+  <meta name="description" content="Cybersecurity portfolio for Drew: homelab, teaching, Linux, networking, and defensive security projects." />
+
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --panel: #121923;
+      --text: #e6edf3;
+      --muted: #9fb0c3;
+      --accent: #39d98a;
+      --accent2: #d88a3d;
+      --border: #263241;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, #142033, var(--bg));
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    main {
+      width: min(960px, 92%);
+      margin: 0 auto;
+      padding: 56px 0;
+    }
+
+    header {
+      padding: 48px 0;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 6vw, 4.8rem);
+      line-height: 1;
+      margin: 12px 0 20px;
+    }
+
+    h2 {
+      margin-top: 0;
+      color: var(--accent);
+    }
+
+    p {
+      color: var(--muted);
+      max-width: 720px;
+    }
+
+    a {
+      color: var(--accent);
+    }
+
+    .hero-card,
+    .card {
+      background: rgba(18, 25, 35, 0.86);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .tag-list li {
+      border: 1px solid var(--border);
+      background: #0f1620;
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+    }
+
+    footer {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #07110b;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .button.secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <header>
+      <div class="eyebrow">Cybersecurity • Homelab • Teaching</div>
+      <h1>Drew’s Infosec Portfolio</h1>
+
+      <div class="hero-card">
+        <p>
+          I’m Drew, a computer science and cybersecurity teacher building a practical security portfolio through hands-on labs,
+          homelab projects, Linux administration, networking, threat analysis, and student-centered cybersecurity education.
+        </p>
+
+        <div class="button-row">
+          <a class="button" href="https://github.com/drewsinfosec">View GitHub</a>
+          <a class="button secondary" href="mailto:contact@drewsinfosec.com">Contact</a>
+        </div>
+      </div>
+    </header>
+
+    <section>
+      <h2>Current Focus</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Homelab</h3>
+          <p>
+            Building and documenting a home cybersecurity lab with Proxmox, Linux servers, Pi-hole, Jellyfin,
+            Tailscale, DNS, SMB, and network services.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Security Labs</h3>
+          <p>
+            Practicing reconnaissance, log analysis, SSH hardening, honeypots, packet analysis, vulnerability research,
+            and defensive writeups.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Cybersecurity Teaching</h3>
+          <p>
+            Designing project-based cybersecurity lessons that help students build real skills through labs,
+            investigation, documentation, and evidence of learning.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section style="margin-top: 40px;">
+      <h2>Skills</h2>
+      <ul class="tag-list">
+        <li>Linux</li>
+        <li>Networking</li>
+        <li>Proxmox</li>
+        <li>DNS</li>
+        <li>SSH</li>
+        <li>Packet Analysis</li>
+        <li>Nmap</li>
+        <li>Wireshark</li>
+        <li>Cloudflare</li>
+        <li>GitHub</li>
+        <li>Cybersecurity Education</li>
+      </ul>
+    </section>
+
+    <section style="margin-top: 40px;">
+      <h2>Featured Projects</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Homelab Documentation</h3>
+          <p>
+            A living record of infrastructure builds, troubleshooting notes, network services, and security lessons learned.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Cowrie Honeypot Lab</h3>
+          <p>
+            SSH attack simulation, log review, attacker behavior analysis, and incident-style reporting.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Cybersecurity Classroom Projects</h3>
+          <p>
+            Project-based learning resources for high school cybersecurity students, including labs, checkpoints,
+            and portfolio-style documentation.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      drewsinfosec.com — built as a simple static site, because version 0.1 should actually ship.
+    </footer>
+  </main>
+</body>
+</html>
