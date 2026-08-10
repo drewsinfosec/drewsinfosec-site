@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Cybersecurity and Computer Science classroom information for students and families." />
+  <title>Cybersecurity Classroom | Drew's InfoSec</title>
+
+  <style>
+    :root {
+      --bg: #090909;
+      --bg-soft: #121212;
+      --card: #171717;
+      --card-soft: #1d1d1d;
+      --border: #333333;
+      --text: #ffffff;
+      --muted: #c5c5c5;
+      --red: #d71920;
+      --red-bright: #ff3038;
+      --white: #ffffff;
+      --max: 1080px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top right, rgba(215, 25, 32, 0.14), transparent 28%),
+        linear-gradient(180deg, #080808 0%, #111111 55%, #090909 100%);
+      line-height: 1.65;
+    }
+
+    a {
+      color: var(--red-bright);
+    }
+
+    a:hover {
+      color: var(--white);
+    }
+
+    .wrap {
+      width: min(calc(100% - 32px), var(--max));
+      margin-inline: auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(5, 5, 5, 0.95);
+      border-bottom: 2px solid var(--red);
+    }
+
+    nav {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      font-size: 1.05rem;
+    }
+
+    .brand span {
+      color: var(--red-bright);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--white);
+    }
+
+    .contact-pill {
+      border: 1px solid var(--red);
+      padding: 8px 14px;
+      border-radius: 999px;
+      color: var(--white) !important;
+      background: var(--red);
+    }
+
+    .contact-pill:hover {
+      background: var(--red-bright);
+    }
+
+    .hero {
+      padding: 92px 0 58px;
+      display: grid;
+      grid-template-columns: 1.4fr 0.6fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      color: var(--red-bright);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.78rem;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(2.7rem, 7vw, 5.2rem);
+      line-height: 0.98;
+      margin: 0 0 22px;
+      letter-spacing: -0.045em;
+    }
+
+    h1 .accent {
+      color: var(--red-bright);
+    }
+
+    .lede {
+      color: var(--muted);
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+      max-width: 760px;
+      margin: 0 0 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 18px;
+      border-radius: 9px;
+      text-decoration: none;
+      font-weight: 800;
+    }
+
+    .button-primary {
+      background: var(--red);
+      color: var(--white);
+    }
+
+    .button-primary:hover {
+      color: var(--white);
+      background: var(--red-bright);
+    }
+
+    .button-secondary {
+      border: 1px solid #555;
+      color: var(--white);
+      background: #151515;
+    }
+
+    .button-secondary:hover {
+      border-color: var(--red);
+      color: var(--white);
+    }
+
+    .terminal {
+      border: 1px solid #444;
+      background: #050505;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 28px 80px rgba(0,0,0,0.38);
+    }
+
+    .terminal-top {
+      height: 36px;
+      border-bottom: 1px solid #333;
+      display: flex;
+      align-items: center;
+      padding: 0 12px;
+      gap: 7px;
+      background: #111;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--red);
+    }
+
+    .terminal-body {
+      padding: 22px;
+      font-family: Consolas, "Liberation Mono", monospace;
+      font-size: 0.93rem;
+      color: #e0e0e0;
+    }
+
+    .terminal-body strong {
+      color: var(--red-bright);
+    }
+
+    .terminal-body .white {
+      color: var(--white);
+      font-weight: 700;
+    }
+
+    section {
+      padding: 34px 0;
+    }
+
+    .section-heading {
+      margin-bottom: 22px;
+      max-width: 780px;
+    }
+
+    .section-heading h2 {
+      margin: 0 0 8px;
+      font-size: clamp(1.65rem, 4vw, 2.35rem);
+      letter-spacing: -0.025em;
+    }
+
+    .section-heading h2::after {
+      content: "";
+      display: block;
+      width: 64px;
+      height: 4px;
+      background: var(--red);
+      margin-top: 10px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, var(--card), #101010);
+      border-radius: 14px;
+      padding: 22px;
+    }
+
+    .card:hover {
+      border-color: #555;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+      color: var(--white);
+    }
+
+    .card p,
+    .card li {
+      color: var(--muted);
+    }
+
+    .icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid rgba(215, 25, 32, 0.65);
+      display: grid;
+      place-items: center;
+      color: var(--white);
+      font-weight: 900;
+      margin-bottom: 15px;
+      background: rgba(215, 25, 32, 0.18);
+    }
+
+    .list {
+      margin: 10px 0 0;
+      padding-left: 20px;
+    }
+
+    .wide-card {
+      border-left: 4px solid var(--red);
+      padding: 24px 24px 24px 26px;
+    }
+
+    .faq {
+      display: grid;
+      gap: 12px;
+    }
+
+    details {
+      border: 1px solid var(--border);
+      background: #141414;
+      border-radius: 11px;
+      padding: 0 18px;
+    }
+
+    details[open] {
+      border-color: #555;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 800;
+      padding: 16px 0;
+    }
+
+    details p {
+      color: var(--muted);
+      margin: 0 0 16px;
+    }
+
+    .contact-box {
+      margin: 46px 0 80px;
+      padding: 34px;
+      border: 1px solid var(--red);
+      border-radius: 16px;
+      background:
+        linear-gradient(120deg, rgba(215, 25, 32, 0.18), rgba(255,255,255,0.025)),
+        #121212;
+    }
+
+    .contact-box h2 {
+      margin-top: 0;
+      font-size: clamp(1.7rem, 4vw, 2.5rem);
+    }
+
+    .contact-box p {
+      color: var(--muted);
+      max-width: 740px;
+    }
+
+    .email {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: clamp(1rem, 3.2vw, 1.35rem);
+      font-weight: 900;
+      overflow-wrap: anywhere;
+      color: var(--white);
+    }
+
+    .email:hover {
+      color: var(--red-bright);
+    }
+
+    footer {
+      border-top: 2px solid var(--red);
+      color: #999;
+      font-size: 0.9rem;
+      padding: 26px 0 34px;
+      background: #050505;
+    }
+
+    @media (max-width: 820px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 64px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      nav {
+        align-items: flex-start;
+        padding: 16px 0;
+      }
+
+      .nav-links a:not(.contact-pill) {
+        display: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 52px;
+      }
+
+      .contact-box {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="wrap">
+      <nav aria-label="Main navigation">
+        <a class="brand" href="/">Drew's <span>InfoSec</span></a>
+
+        <div class="nav-links">
+          <a href="#class">Our Class</a>
+          <a href="#success">Student Success</a>
+          <a href="#families">Families</a>
+          <a class="contact-pill" href="mailto:andrew.martin@kckps.org">Contact Me</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+
+      <section class="hero">
+        <div>
+          <div class="eyebrow">Student & Family Information</div>
+
+          <h1>
+            Welcome to<br>
+            <span class="accent">Cybersecurity.</span>
+          </h1>
+
+          <p class="lede">
+            This page is a quick guide for students and families. Here you can learn
+            what we do in class, what students can expect, how to be successful,
+            and how to contact me when questions come up.
+          </p>
+
+          <div class="hero-actions">
+            <a class="button button-primary" href="#class">Explore the Class</a>
+            <a class="button button-secondary" href="mailto:andrew.martin@kckps.org">
+              Email the Teacher
+            </a>
+          </div>
+        </div>
+
+        <div class="terminal" aria-hidden="true">
+          <div class="terminal-top">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+
+          <div class="terminal-body">
+            <div><strong>student@cyberclass</strong>:~$ whoami</div>
+            <div>future problem solver</div>
+            <br>
+            <div><strong>student@cyberclass</strong>:~$ mission</div>
+            <div class="white">learn • practice • protect • create</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="class">
+        <div class="section-heading">
+          <h2>What We Do in Cybersecurity</h2>
+          <p>
+            Cybersecurity is more than hacking. Students learn how computers,
+            networks, people, and security systems work together.
+          </p>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <div class="icon">01</div>
+            <h3>Computer Systems</h3>
+            <p>
+              Students learn how operating systems, hardware, accounts,
+              permissions, files, and software work.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="icon">02</div>
+            <h3>Networking</h3>
+            <p>
+              We explore IP addresses, packets, routers, Wi-Fi, protocols,
+              and how devices communicate across networks.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="icon">03</div>
+            <h3>Cybersecurity</h3>
+            <p>
+              Students learn how attackers find weaknesses and how security
+              professionals protect systems, networks, and information.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="icon">04</div>
+            <h3>Hands-On Labs</h3>
+            <p>
+              Students practice skills through simulations, labs, investigations,
+              challenges, and real-world cybersecurity scenarios.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="icon">05</div>
+            <h3>Digital Citizenship</h3>
+            <p>
+              We discuss privacy, passwords, scams, phishing, responsible use
+              of technology, and safe online behavior.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="icon">06</div>
+            <h3>Problem Solving</h3>
+            <p>
+              Students learn to troubleshoot, research, document their work,
+              collaborate, and keep trying when technology does not cooperate.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="success">
+        <div class="section-heading">
+          <h2>How Students Can Be Successful</h2>
+          <p>
+            Students do not need to arrive as computer experts. Curiosity,
+            effort, and willingness to solve problems matter much more.
+          </p>
+        </div>
+
+        <div class="card wide-card">
+          <ul class="list">
+            <li>Come to class ready to participate and try.</li>
+            <li>Ask questions when something does not make sense.</li>
+            <li>Take care of classroom technology and equipment.</li>
+            <li>Use class time wisely and complete assigned work.</li>
+            <li>Follow ethical and legal rules when using cybersecurity tools.</li>
+            <li>Help classmates without simply giving them the answer.</li>
+            <li>Understand that mistakes are part of learning technology.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="families">
+        <div class="section-heading">
+          <h2>Information for Families</h2>
+          <p>
+            Cybersecurity can look a little different from a traditional class.
+            Students often learn by experimenting, troubleshooting, and solving
+            problems that may not have one obvious answer.
+          </p>
+        </div>
+
+        <div class="faq">
+          <details>
+            <summary>Does my student need previous computer experience?</summary>
+            <p>
+              No. Students enter the course with many different experience levels.
+              We build skills step by step and practice them throughout the year.
+            </p>
+          </details>
+
+          <details>
+            <summary>Are students actually learning to hack?</summary>
+            <p>
+              Students may learn techniques used by attackers, but only in controlled,
+              legal classroom environments. Understanding how attacks work helps
+              students understand how to defend against them.
+            </p>
+          </details>
+
+          <details>
+            <summary>Why does cybersecurity involve so much troubleshooting?</summary>
+            <p>
+              Technology does not always work perfectly. Learning how to identify
+              a problem, test possible solutions, research information, and document
+              results is an important part of working in technology.
+            </p>
+          </details>
+
+          <details>
+            <summary>What careers connect to this class?</summary>
+            <p>
+              Cybersecurity skills connect to careers in networking, IT support,
+              system administration, programming, cybersecurity analysis,
+              digital forensics, penetration testing, and many other technology fields.
+            </p>
+          </details>
+
+          <details>
+            <summary>What should I do if I have a question or concern?</summary>
+            <p>
+              Email is the easiest way to reach me. Please include your student's
+              name and class period when possible so I can respond with the right information.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="contact-box" id="contact">
+        <h2>Questions? Please Reach Out.</h2>
+
+        <p>
+          Parents, guardians, and students are always welcome to contact me with
+          questions about class, assignments, student progress, or cybersecurity coursework.
+        </p>
+
+        <a class="email" href="mailto:andrew.martin@kckps.org">
+          andrew.martin@kckps.org
+        </a>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      Cybersecurity Classroom Information • Drew's InfoSec
+    </div>
+  </footer>
+</body>
+</html>
